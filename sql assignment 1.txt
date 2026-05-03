@@ -1,0 +1,58 @@
+select * from hr.EMPLOYEES
+--1)How do you select all columns from the hr.employees table?
+select * from hr.employees
+--2)How do you select only the first_name and last_name of all employees?
+select first_name, last_name from hr.employees;
+--3)How do you find employees with a salary greater than 3000?
+select employee_id , salary from hr.employees
+where salary>3000
+--4)How do you find employees hired before January 1, 2015?
+SELECT employee_id, hire_date FROM hr.employees
+WHERE hire_date > TO_DATE('01-01-2015', 'DD-MM-YYYY');
+--5)How do you retrieve employees who work in department 60?
+select employee_id, department_id from hr.employees
+where department_id=60
+
+--6)How do you list employees with the job title 'IT_PROG'?
+select employee_id , JOB_ID from hr.employees
+where job_id='IT_PROG';
+--7)How do you find employees whose last names start with 'S'?
+select  employee_id, first_name from  hr.employees
+where first_name like 'S%';
+--8)How do you retrieve the employees with a salary between 2000 and 5000?
+select employee_id, salary from hr.employees
+where salary between 2000 and 5000
+--9)How do you count the total number of employees?
+select count(employee_id) as emp_count from hr.employees
+--10)How do you find employees who do not receive a commission?
+select employee_id, commission_pct from hr.employees
+where commission_pct is null;
+
+-- 11)How do you find employees whose first name contains 'John'?
+select employee_id, first_name from hr.employees
+where first_name in ('John')
+-- 12)How do you list employees ordered by last_name in ascending order?
+select employee_id, last_name from hr.employees
+order by last_name asc;
+-- 13)How do you select the top 10 highest-paid employees?
+select * from (select employee_id, salary,
+dense_rank() over(order by salary desc) as rank_emp from hr.employees)
+where rank_emp<=10
+-- 14)How do you find the employee with the maximum salary?
+select employee_id, salary 
+from hr.employees
+where salary = (select max(salary) from hr.employees);
+-- 15)How do you group employees by department_id and count how many employees each department has?
+select department_id, count(employee_id) as count_e from hr.employees
+group by department_id;
+-- 16)How do you find employees who were hired after '01-JAN-2020'?
+SELECT employee_id, HIRE_DATE
+FROM hr.employees
+WHERE hire_date > TO_DATE('01-01-2020', 'DD-MM-YYYY');
+-- 17)How do you retrieve distinct job titles from the hr.employees table?
+select distinct job_id from hr.employees; 
+-- 18_How do you calculate the average salary of all employees?
+select avg(salary) as avg_salary from hr.employees;
+-- 19) do you select employees where the job_id is either 'IT_PROG' or 'SA_MAN'?
+select emplo
+-- 20)How do you find the minimum salary in the hr.employees table?
